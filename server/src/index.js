@@ -12,7 +12,7 @@ if (!process.env.GEMINI_API_KEY && !process.env.XAI_API_KEY) {
 
 const connectDB = require("./config/db.js");
 const userRoutes = require("./routes/userRoutes");
-const skillRoutes = require("./routes/SkillRoutes");
+const skillRoutes = require("./routes/SkillRoutes.js");
 const matchRoutes = require("./routes/matchRoutes");
 const exchangeRoutes = require("./routes/exchangeRoutes");
 const resourceRoutes = require("./routes/resourceRoutes");
