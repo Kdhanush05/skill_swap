@@ -4,6 +4,10 @@ const router = express.Router();
 
 const User = require("../models/User");
 const verifyFirebaseToken = require("../middleware/verifyFirebaseToken");
+console.log("Skill route diagnostic:", {
+  verifyFirebaseTokenType: typeof verifyFirebaseToken,
+  userModelType: typeof User,
+}
 
 // Add or update user skills
 router.put("/", verifyFirebaseToken, async (req, res) => {

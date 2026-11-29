@@ -1,7 +1,10 @@
 
 const express = require("express");
 const cors = require("cors");
-require("dotenv").config();
+const path = require("path");
+
+// Load server/.env regardless of which directory starts the backend.
+require("dotenv").config({ path: path.resolve(__dirname, "../.env") });
 
 if (!process.env.GEMINI_API_KEY && !process.env.XAI_API_KEY) {
   console.warn("AI summaries are disabled. Set GEMINI_API_KEY or XAI_API_KEY in server/.env.");
