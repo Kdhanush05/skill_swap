@@ -62,7 +62,7 @@ function AISummarizer() {
       const token = await user.getIdToken();
 
       const apiBaseUrl =
-        import.meta.env.VITE_API_URL || "https://skill-swap-7l0l.onrender.com";
+        import.meta.env.VITE_API_URL || "";
 
       const baseUrl = apiBaseUrl.replace(/\/$/, "");
 

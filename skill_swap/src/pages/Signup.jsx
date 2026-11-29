@@ -45,7 +45,7 @@ function Signup() {
 
       // Step 4: Send profile details to Express backend
       const apiBaseUrl =
-        import.meta.env.VITE_API_URL || "https://skill-swap-7l0l.onrender.com";
+        import.meta.env.VITE_API_URL || "";
 
       await axios.post(
         `${apiBaseUrl.replace(/\/$/, "")}/api/users/profile`,

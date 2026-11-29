@@ -26,7 +26,7 @@ function AcceptedExchanges() {
         const token = await firebaseUser.getIdToken();
 
         const apiBaseUrl =
-          import.meta.env.VITE_API_URL || "https://skill-swap-7l0l.onrender.com";
+          import.meta.env.VITE_API_URL || "";
 
         const response = await axios.get(
           `${apiBaseUrl.replace(/\/$/, "")}/api/exchanges/accepted`,

@@ -5,7 +5,7 @@ import { auth } from "../config/firebase";
 import axios from "axios";
 import { useNavigate } from "react-router-dom";
 
-const apiBaseUrl = (import.meta.env.VITE_API_URL || "https://skill-swap-7l0l.onrender.com").replace(/\/$/, "");
+const apiBaseUrl = (import.meta.env.VITE_API_URL || "").replace(/\/$/, "");
 
 function Exchanges() {
   const navigate = useNavigate();

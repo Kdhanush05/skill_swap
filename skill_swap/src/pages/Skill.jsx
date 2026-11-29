@@ -29,7 +29,7 @@ function Skills() {
       try {
         const token = await firebaseUser.getIdToken();
 
-        const apiBaseUrl = import.meta.env.VITE_API_URL || "http://localhost:5000";
+        const apiBaseUrl = import.meta.env.VITE_API_URL || "";
         const response = await axios.get(
           `${apiBaseUrl.replace(/\/$/, "")}/api/users/me`,
           {
@@ -101,7 +101,7 @@ function Skills() {
 
       const token = await firebaseUser.getIdToken();
 
-      const apiBaseUrl = import.meta.env.VITE_API_URL || "https://skill-swap-7l0l.onrender.com";
+      const apiBaseUrl = import.meta.env.VITE_API_URL || "";
       const response = await axios.put(
         `${apiBaseUrl.replace(/\/$/, "")}/api/skills`,
         {

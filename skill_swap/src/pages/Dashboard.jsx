@@ -24,7 +24,7 @@ function Dashboard() {
         try {
           const token = await firebaseUser.getIdToken();
 
-          const apiBaseUrl = import.meta.env.VITE_API_URL || "https://skill-swap-7l0l.onrender.com";
+          const apiBaseUrl = import.meta.env.VITE_API_URL || "";
           const response = await axios.get(
             `${apiBaseUrl.replace(/\/$/, "")}/api/users/me`,
             {

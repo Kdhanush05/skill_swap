@@ -40,7 +40,7 @@ function Matches() {
       }
 
       const token = await firebaseUser.getIdToken();
-      const apiBaseUrl = import.meta.env.VITE_API_URL || "https://skill-swap-7l0l.onrender.com";
+      const apiBaseUrl = import.meta.env.VITE_API_URL || "";
       const response = await axios.post(
         apiBaseUrl.replace(/\/$/, "") + "/api/exchanges",
         {
@@ -72,7 +72,7 @@ function Matches() {
 
       try {
         const token = await firebaseUser.getIdToken();
-        const apiBaseUrl = import.meta.env.VITE_API_URL || "https://skill-swap-7l0l.onrender.com";
+        const apiBaseUrl = import.meta.env.VITE_API_URL || "";
         const response = await axios.get(
           apiBaseUrl.replace(/\/$/, "") + "/api/matches",
           {
