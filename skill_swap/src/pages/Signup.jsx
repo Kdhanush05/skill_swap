@@ -45,7 +45,7 @@ function Signup() {
 
       // Step 4: Send profile details to Express backend
       const apiBaseUrl =
-        import.meta.env.VITE_API_URL || "http://localhost:5000";
+        import.meta.env.VITE_API_URL || "https://skill-swap-7l0l.onrender.com";
 
       await axios.post(
         `${apiBaseUrl.replace(/\/$/, "")}/api/users/profile`,
@@ -60,13 +60,8 @@ function Signup() {
         }
       );
 
-      // Step 5: Navigate to login
-      navigate("/login", {
-        replace: true,
-        state: {
-          message: "Account created successfully. Please sign in.",
-        },
-      });
+      // Firebase signs the new user in, so continue to the dashboard.
+      navigate("/dashboard", { replace: true });
     } catch (error) {
       console.error("Signup error:", error);
 

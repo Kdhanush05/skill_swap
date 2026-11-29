@@ -4,7 +4,7 @@ import { onAuthStateChanged } from "firebase/auth";
 import { NavLink, Outlet, useLocation } from "react-router-dom";
 import { auth } from "../config/firebase";
 
-const apiBaseUrl = (import.meta.env.VITE_API_URL || "http://localhost:5000").replace(/\/$/, "");
+const apiBaseUrl = (import.meta.env.VITE_API_URL || "https://skill-swap-7l0l.onrender.com").replace(/\/$/, "");
 
 function SiteLayout() {
   const [pendingRequests, setPendingRequests] = useState(0);

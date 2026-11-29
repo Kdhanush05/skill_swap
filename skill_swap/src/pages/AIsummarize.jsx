@@ -62,7 +62,7 @@ function AISummarizer() {
       const token = await user.getIdToken();
 
       const apiBaseUrl =
-        import.meta.env.VITE_API_URL || "http://localhost:5000";
+        import.meta.env.VITE_API_URL || "https://skill-swap-7l0l.onrender.com";
 
       const baseUrl = apiBaseUrl.replace(/\/$/, "");
 

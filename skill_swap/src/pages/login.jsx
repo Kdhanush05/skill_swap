@@ -35,7 +35,7 @@ function Login() {
             const token = await userCredential.user.getIdToken();
 
             // Get user profile from backend
-            const apiBaseUrl = import.meta.env.VITE_API_URL || "http://localhost:5000";
+            const apiBaseUrl = import.meta.env.VITE_API_URL || "https://skill-swap-7l0l.onrender.com";
             const response = await axios.get(
                 `${apiBaseUrl.replace(/\/$/, "")}/api/users/me`,
                 {
