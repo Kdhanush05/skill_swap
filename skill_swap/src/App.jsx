@@ -1,4 +1,4 @@
-import { createContext, useContext, useEffect, useRef, useState } from "react";
+import { createContext, useContext, useEffect, useState } from "react";
 import { BrowserRouter, Navigate, Route, Routes } from "react-router-dom";
 import { onAuthStateChanged } from "firebase/auth";
 import { auth } from "./config/firebase";
@@ -30,7 +30,7 @@ function AuthProvider({ children }) {
 
   return (
     <AuthContext.Provider value={{ user, loading }}>
-      {children}
+      {loading ? <AuthLoading /> : children}
     </AuthContext.Provider>
   );
 }
@@ -57,17 +57,10 @@ function RequireAuth({ children }) {
 }
 
 function GuestOnlyRoute({ children }) {
-  const { user, loading } = useContext(AuthContext);
-  const userAtEntry = useRef(undefined);
+  const { user } = useContext(AuthContext);
+  const [userAtEntry] = useState(user);
 
-  // Allow a login or signup flow to finish if it signs the user in after
-  // this guest route has already loaded.
-  if (!loading && userAtEntry.current === undefined) {
-    userAtEntry.current = user;
-  }
-
-  if (loading) return <AuthLoading />;
-  if (userAtEntry.current) return <Navigate to="/dashboard" replace />;
+  if (userAtEntry) return <Navigate to="/dashboard" replace />;
 
   return children;
 }

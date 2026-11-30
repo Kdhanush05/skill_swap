@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import axios from "axios";
-import { onAuthStateChanged } from "firebase/auth";
-import { NavLink, Outlet, useLocation } from "react-router-dom";
+import { onAuthStateChanged, signOut } from "firebase/auth";
+import { NavLink, Outlet, useLocation, useNavigate } from "react-router-dom";
 import { auth } from "../config/firebase";
 
 const apiBaseUrl = (import.meta.env.VITE_API_URL || "").replace(/\/$/, "");
@@ -9,7 +9,24 @@ const apiBaseUrl = (import.meta.env.VITE_API_URL || "").replace(/\/$/, "");
 function SiteLayout() {
   const [pendingRequests, setPendingRequests] = useState(0);
   const [menuOpen, setMenuOpen] = useState(false);
+  const [loggingOut, setLoggingOut] = useState(false);
+  const [logoutError, setLogoutError] = useState("");
   const location = useLocation();
+  const navigate = useNavigate();
+
+  const handleLogout = async () => {
+    setLoggingOut(true);
+    setLogoutError("");
+
+    try {
+      await signOut(auth);
+      navigate("/login", { replace: true });
+    } catch (error) {
+      console.error("Logout error:", error);
+      setLogoutError("Could not sign out. Please try again.");
+      setLoggingOut(false);
+    }
+  };
 
   useEffect(() => {
     setMenuOpen(false);
@@ -103,10 +120,18 @@ function SiteLayout() {
           <NavLink to="/accepted-exchanges">Accepted</NavLink>
           <NavLink to="/resources">Resources</NavLink>
           <NavLink to="/ai-summarizer">AI assistant</NavLink>
+          <button className="site-nav-logout" type="button" onClick={handleLogout} disabled={loggingOut}>
+            {loggingOut ? "Signing out..." : "Log out"}
+          </button>
         </nav>
-        <NavLink className="site-account" to="/dashboard">My account <span aria-hidden="true">↗</span></NavLink>
+        <button className="site-account" type="button" onClick={handleLogout} disabled={loggingOut}>
+          {loggingOut ? "Signing out..." : "Log out"}
+        </button>
       </header>
-      <main className="site-main"><Outlet /></main>
+      <main className="site-main">
+        {logoutError && <p className="site-logout-error" role="alert">{logoutError}</p>}
+        <Outlet />
+      </main>
       <footer className="site-footer">Skill Swap <span>·</span> Knowledge goes both ways.</footer>
     </div>
   );
