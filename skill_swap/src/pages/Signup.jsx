@@ -67,6 +67,9 @@ function Signup() {
 
       setError(
         error.response?.data?.message ||
+          (error.code === "auth/network-request-failed"
+            ? "Could not reach Firebase Authentication. Check your internet connection, VPN, or firewall, then try again."
+            : "") ||
           error.message ||
           "We couldn't create your account. Please try again."
       );

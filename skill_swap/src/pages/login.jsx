@@ -51,6 +51,9 @@ function Login() {
             console.error("Login error:", error);
             setError(
                 error.response?.data?.message ||
+                (error.code === "auth/network-request-failed"
+                    ? "Could not reach Firebase Authentication. Check your internet connection, VPN, or firewall, then try again."
+                    : "") ||
                 (error.code === "auth/invalid-credential"
                     ? "Email or password is incorrect. Check your details, or create an account if you haven't signed up yet."
                     : "") ||

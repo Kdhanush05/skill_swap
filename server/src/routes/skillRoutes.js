@@ -51,21 +51,42 @@ router.put("/", verifyFirebaseToken, async (req, res) => {
       );
     }
 
-    const user = await User.findOneAndUpdate(
-      { firebaseUid: req.user.uid },
-      { $set: updates },
-      {
-        new: true,
-        runValidators: true,
-      }
-    );
+    const firebaseUid = req.user.uid;
+    const email =
+      typeof req.user.email === "string"
+        ? req.user.email.trim().toLowerCase()
+        : "";
 
-    if (!user) {
-      return res.status(404).json({
+    if (!email) {
+      return res.status(400).json({
         success: false,
-        message: "User profile not found",
+        message: "A verified email address is required to create a profile.",
       });
     }
+
+    const name =
+      typeof req.user.name === "string" && req.user.name.trim()
+        ? req.user.name.trim()
+        : email.split("@")[0];
+
+    const user = await User.findOneAndUpdate(
+      { firebaseUid },
+      {
+        $set: updates,
+        $setOnInsert: {
+          firebaseUid,
+          name,
+          email,
+          whatsappNumber: "",
+        },
+      },
+      {
+        new: true,
+        upsert: true,
+        runValidators: true,
+        setDefaultsOnInsert: true,
+      }
+    );
 
     return res.status(200).json({
       success: true,
