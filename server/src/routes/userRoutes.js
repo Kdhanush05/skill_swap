@@ -75,19 +75,42 @@ router.post("/profile", verifyFirebaseToken, async (req, res) => {
 // Get the logged-in user's profile
 router.get("/me", verifyFirebaseToken, async (req, res) => {
   try {
-    // Get Firebase UID from verified token
     const firebaseUid = req.user.uid;
+    const email =
+      typeof req.user.email === "string"
+        ? req.user.email.trim().toLowerCase()
+        : "";
 
-    // Find user in MongoDB
-    const user = await User.findOne({ firebaseUid });
-
-    // Check whether user exists
-    if (!user) {
-      return res.status(404).json({
+    if (!email) {
+      return res.status(400).json({
         success: false,
-        message: "User profile not found",
+        message: "A verified email address is required to create a profile.",
       });
     }
+
+    const name =
+      typeof req.user.name === "string" && req.user.name.trim()
+        ? req.user.name.trim()
+        : email.split("@")[0];
+
+    // Repair Firebase accounts whose profile save failed during signup.
+    const user = await User.findOneAndUpdate(
+      { firebaseUid },
+      {
+        $setOnInsert: {
+          firebaseUid,
+          name,
+          email,
+          whatsappNumber: "",
+        },
+      },
+      {
+        new: true,
+        upsert: true,
+        runValidators: true,
+        setDefaultsOnInsert: true,
+      }
+    );
 
     // Send user profile to frontend
     res.status(200).json({

@@ -31,7 +31,7 @@ function Signup() {
       const userCredential =
         await createUserWithEmailAndPassword(
           auth,
-          email,
+          email.trim(),
           password
         );
 

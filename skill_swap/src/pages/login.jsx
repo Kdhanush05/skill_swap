@@ -27,7 +27,7 @@ function Login() {
             const userCredential =
                 await signInWithEmailAndPassword(
                     auth,
-                    email,
+                    email.trim(),
                     password
                 );
 
@@ -51,6 +51,9 @@ function Login() {
             console.error("Login error:", error);
             setError(
                 error.response?.data?.message ||
+                (error.code === "auth/invalid-credential"
+                    ? "Email or password is incorrect. Check your details, or create an account if you haven't signed up yet."
+                    : "") ||
                 error.message ||
                 "We couldn't sign you in. Please try again."
             );
