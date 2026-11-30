@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import axios from "axios";
 import { onAuthStateChanged, signOut } from "firebase/auth";
-import { NavLink, Outlet, useLocation, useNavigate } from "react-router-dom";
+import { NavLink, Outlet, useNavigate } from "react-router-dom";
 import { auth } from "../config/firebase";
 
 const apiBaseUrl = (import.meta.env.VITE_API_URL || "").replace(/\/$/, "");
@@ -11,7 +11,6 @@ function SiteLayout() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [loggingOut, setLoggingOut] = useState(false);
   const [logoutError, setLogoutError] = useState("");
-  const location = useLocation();
   const navigate = useNavigate();
 
   const handleLogout = async () => {
@@ -27,10 +26,6 @@ function SiteLayout() {
       setLoggingOut(false);
     }
   };
-
-  useEffect(() => {
-    setMenuOpen(false);
-  }, [location.pathname]);
 
   useEffect(() => {
     let active = true;
@@ -104,6 +99,9 @@ function SiteLayout() {
           className={`site-nav${menuOpen ? " site-nav--open" : ""}`}
           id="site-navigation"
           aria-label="Main navigation"
+          onClick={(event) => {
+            if (event.target.closest("a")) setMenuOpen(false);
+          }}
         >
           <NavLink to="/dashboard">Overview</NavLink>
           <NavLink to="/skills">My skills</NavLink>
