@@ -120,9 +120,6 @@ function SiteLayout() {
           <NavLink to="/accepted-exchanges">Accepted</NavLink>
           <NavLink to="/resources">Resources</NavLink>
           <NavLink to="/ai-summarizer">AI assistant</NavLink>
-          <button className="site-nav-logout" type="button" onClick={handleLogout} disabled={loggingOut}>
-            {loggingOut ? "Signing out..." : "Log out"}
-          </button>
         </nav>
         <button className="site-account" type="button" onClick={handleLogout} disabled={loggingOut}>
           {loggingOut ? "Signing out..." : "Log out"}

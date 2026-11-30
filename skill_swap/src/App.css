@@ -27,10 +27,6 @@ a { color: inherit; }
 .site-brand-mark { display: grid; width: 34px; height: 34px; place-items: center; color: #fff; background: var(--green); border-radius: 11px 11px 11px 3px; }
 .site-nav { display: flex; height: 100%; align-items: center; gap: 32px; }
 .site-nav a { position: relative; display: inline-flex; height: 100%; align-items: center; color: #687568; font-size: 13px; font-weight: 600; text-decoration: none; transition: color .16s ease; }
-.site-nav button { display: inline-flex; height: 100%; align-items: center; padding: 0; color: #687568; background: none; border: 0; cursor: pointer; font: inherit; font-size: 13px; font-weight: 600; white-space: nowrap; }
-.site-nav button:hover { color: var(--green); }
-.site-nav button:disabled { cursor: wait; opacity: .65; }
-.site-nav .site-nav-logout { display: none; }
 .site-nav a.site-request-link { gap: 6px; }
 .request-count { display: inline-flex; min-width: 18px; height: 18px; align-items: center; justify-content: center; padding: 0 5px; color: #72582b; background: #f5ecd8; border: 1px solid #eadcba; border-radius: 10px; font-size: 9px; font-weight: 800; line-height: 1; }
 .site-nav a:hover, .site-nav a.active { color: var(--green); }
@@ -215,8 +211,7 @@ a { color: inherit; }
   .site-header { height: 66px; gap: 12px; padding: 0 18px; }
   .site-nav { gap: 16px; }
   .site-nav a { font-size: 11px; }
-  .site-account { padding: 8px 10px; font-size: 0; }
-  .site-account span { font-size: 15px; }
+  .site-account { padding: 8px 10px; font-size: 11px; }
   .site-main { width: min(100% - 32px, 560px); padding: 32px 0 50px; }
   .welcome-banner { min-height: 200px; padding: 28px; }
   .welcome-art { width: 62px; height: 62px; border-radius: 20px; font-size: 34px; }
@@ -331,7 +326,7 @@ a { color: inherit; }
 .accepted-contact-row p { margin: 0; color: #758072; font-size: 10px; line-height: 1.5; }
 .whatsapp-button { display: inline-flex; min-height: 38px; align-items: center; justify-content: center; gap: 8px; padding: 0 13px; color: #fff; background: #34764d; border: 0; border-radius: 7px; cursor: pointer; font: inherit; font-size: 10px; font-weight: 700; transition: background .16s ease, transform .16s ease; }
 .whatsapp-button:hover { background: #28623e; transform: translateY(-1px); }
-.whatsapp-button:focus-visible, .site-menu-toggle:focus-visible, .site-nav a:focus-visible, .site-nav button:focus-visible, .site-brand:focus-visible, .site-account:focus-visible, .resource-item > a:focus-visible { outline: 3px solid #b8c99f; outline-offset: 3px; }
+.whatsapp-button:focus-visible, .site-menu-toggle:focus-visible, .site-nav a:focus-visible, .site-brand:focus-visible, .site-account:focus-visible, .resource-item > a:focus-visible { outline: 3px solid #b8c99f; outline-offset: 3px; }
 
 @media (max-width: 1040px) {
   .site-header { height: auto; min-height: 70px; flex-wrap: nowrap; gap: 12px; padding: 12px clamp(16px, 4vw, 38px); }
@@ -340,13 +335,10 @@ a { color: inherit; }
   .site-nav { position: absolute; top: calc(100% + 1px); right: 16px; left: 16px; display: none; width: auto; height: auto; flex-direction: column; align-items: stretch; gap: 3px; padding: 9px; background: #fff; border: 1px solid #e2e8dc; border-radius: 12px; box-shadow: 0 16px 32px rgba(35,54,37,.14); }
   .site-nav.site-nav--open { display: flex; }
   .site-nav a { min-height: 42px; height: auto; padding: 0 13px; border-radius: 7px; font-size: 12px; }
-  .site-nav button { min-height: 42px; height: auto; padding: 0 13px; border-radius: 7px; font-size: 12px; text-align: left; }
-  .site-nav .site-nav-logout { display: inline-flex; }
   .site-nav a:hover, .site-nav a.active { background: #f2f5ed; }
-  .site-nav button:hover { background: #f2f5ed; }
   .site-nav a.active::after { top: 9px; right: auto; bottom: 9px; left: 0; width: 3px; height: auto; border-radius: 3px; }
   .site-nav a.site-request-link { justify-content: space-between; }
-  .site-account { display: none; }
+  .site-account { display: inline-flex; }
 }
 
 @media (max-width: 760px) {
